@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Jakob - Your Local Web Developer</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --paper: #121826;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #263248;
+      --accent: #2dd4bf;
+      --accent-dark: #5eead4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      background: rgba(18, 24, 38, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.95rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    section {
+      padding: 3rem 0;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 64ch;
+      font-size: 1rem;
+    }
+
+    .about-meta {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    .about-meta strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 0.15rem;
+    }
+
+    .about-meta span {
+      color: var(--muted);
+    }
+
+    /* Before / After Slider */
+    .slider-controls {
+      margin: 1.25rem 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .slider-controls label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      height: 28px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .comparison-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+      user-select: none;
+      background: #0f172a;
+    }
+
+    .layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      padding: 1.5rem;
+    }
+
+    /* Modern Site (Full base layer) */
+    .layer-modern {
+      background: linear-gradient(160deg, #0f172a 0%, #111c2e 60%, #132533 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .mod-tag {
+      display: inline-block;
+      background: rgba(45, 212, 191, 0.15);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .mod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+    }
+
+    .mod-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #f8fafc;
+    }
+
+    .mod-sub {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      max-width: 46ch;
+      margin-top: 0.25rem;
+    }
+
+    .mod-cta {
+      background: #14b8a6;
+      color: #06201d;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .mod-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid #293852;
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+
+    .mod-box strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+      color: #f1f5f9;
+    }
+
+    .mod-box span {
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    /* Old Site (Clipped left overlay — retro catalog/directory style) */
+    .layer-old {
+      position: absolute;
+      inset: 0;
+      background-color: #d8cfc0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(120, 98, 72, 0.08) 0px,
+        rgba(120, 98, 72, 0.08) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+      color: #1c1917;
+      font-family: "Courier New", Courier, monospace;
+      border-right: 2px solid #f59e0b;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .old-banner {
+      background: #3b2818;
+      color: #fef3c7;
+      padding: 0.55rem 0.75rem;
+      border: 2px outset #a8896c;
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .old-banner strong {
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .old-badge {
+      background: #7c2d12;
+      color: #fde68a;
+      border: 1px solid #f59e0b;
+      font-family: system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .old-layout {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 0.85rem;
+    }
+
+    .old-sidebar {
+      background: #c7bba6;
+      border: 2px groove #8c7355;
+      padding: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .old-sidebar u {
+      display: block;
+      color: #1e3a8a;
+      margin-bottom: 0.35rem;
+    }
+
+    .old-main {
+      background: #efeae0;
+      border: 2px groove #8c7355;
+      padding: 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .old-main h3 {
+      font-size: 0.98rem;
+      border-bottom: 1px dashed #78716c;
+      padding-bottom: 0.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Draggable Divider Line & Handle */
+    .divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #f8fafc;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .divider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #14b8a6;
+      color: #06201d;
+      border: 2px solid #f8fafc;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      cursor: ew-resize;
+      z-index: 6;
+      touch-action: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 0 1.25rem 2.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 0.9rem; }
+      section { padding: 1.5rem 0; }
+      .card { padding: 1.1rem; border-radius: 12px; }
+      .nav { padding: 0.75rem 0; gap: 0.5rem; }
+      .nav-links { gap: 0.85rem; font-size: 0.85rem; }
+      .layer { padding: 1rem; min-height: 520px; }
+      .comparison-stage { min-height: 520px; }
+      .mod-title { font-size: 1.2rem; }
+      .old-banner strong { font-size: 0.88rem; }
+      .old-layout { grid-template-columns: 1fr; gap: 0.6rem; }
+      .old-sidebar { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; padding: 0.5rem; }
+      .old-sidebar strong, .old-sidebar u { margin-bottom: 0; font-size: 0.78rem; }
+      .old-main { padding: 0.6rem; font-size: 0.8rem; }
+      .divider-handle { width: 46px; height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#about">About Me</a>
+        <a href="#before-after">Before &amp; After</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section id="about">
+      <div class="card">
+        <div class="eyebrow">About Me</div>
+        <h1>Hi, I'm Jakob — I build modern, mobile-friendly websites.</h1>
+        <p class="lead">
+          I help small local businesses replace outdated, hard-to-use pages with clean, fast websites
+          that work smoothly on devices of all sizes. My focus is straightforward: make it easy for
+          local customers to view your website to find your hours and location, and the services/products you offer.
+        </p>
+        <div class="about-meta">
+          <div>
+            <strong>What I Focus On</strong>
+            <span>Mobile readability, fast load times, clear calls to action</span>
+          </div>
+          <div>
+            <strong>How I Build</strong>
+            <span>Clean, lightweight code tailored to your business goals</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="before-after">
+      <div class="card">
+        <div class="eyebrow">Before &amp; After Comparison</div>
+        <h2>Old-Style Layout vs. Modern Build</h2>
+        <p class="lead">
+          Drag the handle or use the slider below to compare an outdated site layout on the left
+          against a modern, customer-friendly layout on the right.
+        </p>
+        <div class="slider-controls">
+          <label for="ba-slider">Slide left / right:</label>
+          <input id="ba-slider" type="range" min="0" max="100" value="50" aria-label="Compare old site and modern site" />
+        </div>
+        <div class="comparison-stage" id="comparison-stage">
+          <div class="layer layer-modern" id="layer-modern">
+            <span class="mod-tag">Modern Style Example</span>
+            <div class="mod-top">
+              <div>
+                <div class="mod-title">Clear Services &amp; Easy Booking</div>
+                <p class="mod-sub">
+                  Organized sections, readable spacing, and direct actions for visitors on any screen size.
+                </p>
+              </div>
+              <div class="mod-cta">Request a Quote</div>
+            </div>
+            <div class="mod-grid">
+              <div class="mod-box">
+                <strong>Fast Mobile View</strong>
+                <span>Clean layout with tap-friendly spacing and zero pinching or zooming.</span>
+              </div>
+              <div class="mod-box">
+                <strong>Clear Offerings</strong>
+                <span>Scannable service cards so visitors immediately see how you help.</span>
+              </div>
+              <div class="mod-box">
+                <strong>Direct Contact</strong>
+                <span>Hours, service area, and inquiry details easy to spot at a glance.</span>
+              </div>
+            </div>
+          </div>
+          <div class="layer layer-old" id="layer-old">
+            <div class="old-banner">
+              <strong>WELCOME TO OUR HOMEPAGE!!!</strong>
+              <span class="old-badge">Old-Style Layout</span>
+            </div>
+            <div class="old-layout">
+              <div class="old-sidebar">
+                <strong><u>Home</u></strong>
+                <u>About Us</u>
+                <u>Services (PDF)</u>
+                <u>Photo Galery</u>
+                <u>Guestbook</u>
+                <u>Links</u>
+              </div>
+              <div class="old-main">
+                <h3>Est. 2004 — Serving the Area</h3>
+                <p>
+                  Welcome to our official website. Please excuse our construction while we update
+                  information. For hours or prices please call during office hours or check back
+                  later. Best viewed at 1024x768.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider-line" id="divider-line"></div>
+          <div class="divider-handle" id="divider-handle" title="Drag left or right">↔</div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="card">
+        <div class="eyebrow">Contact</div>
+        <h2>Let's talk about your website</h2>
+        <p class="lead">
+          If you want a cleaner, more modern site for your business, feel free to reach out to me at jakester3399@outlook.com
+        </p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const stage = document.getElementById("comparison-stage");
+    const oldLayer = document.getElementById("layer-old");
+    const dividerLine = document.getElementById("divider-line");
+    const dividerHandle = document.getElementById("divider-handle");
+    const slider = document.getElementById("ba-slider");
+
+    let dragging = false;
+
+    function setSplit(percent) {
+      const clamped = Math.max(0, Math.min(100, percent));
+      const rightInset = (100 - clamped).toFixed(2);
+      oldLayer.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+      dividerLine.style.left = `${clamped}%`;
+      dividerHandle.style.left = `${clamped}%`;
+      slider.value = Math.round(clamped);
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setSplit(pct);
+    }
+
+    slider.addEventListener("input", (e) => {
+      setSplit(Number(e.target.value));
+    });
+
+    dividerHandle.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      dividerHandle.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      updateFromClientX(e.clientX);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      updateFromClientX(e.clientX);
+    });
+
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    setSplit(50);
+  </script>
+</body>
+</html>
